@@ -4,24 +4,16 @@
 
 1. Crear el archivo con variables de entorno, por ejmeplo:
 
-`
-tee .env > /dev/null  <<'EOF'
-
+`tee .env > /dev/null  <<'EOF'
 #variales de entorno con datos de user/pass/entrada ddns
-
 NOIP_USER=3xgvmyt
-
 NOIP_PASS=SorUv85KxFiu
-
 NOIP_HOSTS=rmentorpi.ddns.net
-
 UPDATE_IPV6=false
-
 INTERVAL_SECONDS=600
-
 EOF
-
 `
+y luego construir el container
 
 `docker compose build`
 
