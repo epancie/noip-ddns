@@ -1,4 +1,35 @@
 # noip-ddns
 
-construir el container 
+## 1. construir el container 
+
+1. Crear el archivo con variables de entorno, por ejmeplo:
+
+`
+tee .env > /dev/null  <<'EOF'
+#variales de entorno con datos de user/pass/entrada ddns
+NOIP_USER=3xgvmyt
+NOIP_PASS=SorUv85KxFiu
+NOIP_HOSTS=rmentorpi.ddns.net
+UPDATE_IPV6=false
+INTERVAL_SECONDS=600
+EOF
+`
+
 `docker compose build`
+
+## 2. Agregara systemd para que se inicia desde el booteo del dispsitivo
+
+1. Editar  noip-ddns.service  y moficar el WorkingDirectory a donde se encuentre `docker-compose.yml` por ejemplo:
+
+`WorkingDirectory=/home/pi/noip-ddns`
+
+2. Copiar noip-ddns.service a /etc/systemd/system
+
+`sudo cp noip-ddns.sevice /etc/systemd/system/`
+
+3. Activar el servicio 
+
+`sudo systemctl daemon-reload`
+`sudo systemctl enable --now noip-ddns.service`
+
+
