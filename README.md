@@ -40,4 +40,20 @@ EOF
 `sudo systemctl daemon-reload`
 `sudo systemctl enable --now noip-ddns.service`
 
+## 3. Comprobar el servicio
+
+`docker compose logs -f`
+
+Deberia verse algo como lo siguiente:
+
+`noip-ddns  | [entrypoint] Iniciando loop de actualización cada 600s
+noip-ddns  | [2025-08-15 15:43:54] [rmentorpi.ddns.net][ipv4] Sin cambios (nochg) -> 181.229.214.221
+noip-ddns  | [entrypoint] Iniciando loop de actualización cada 600s
+noip-ddns  | [2025-08-15 15:46:42] [rmentorpi.ddns.net][ipv4] Sin cambios (nochg) -> 181.229.214.221
+noip-ddns  | [entrypoint] Iniciando loop de actualización cada 600s
+noip-ddns  | [2025-08-15 15:43:54] [rmentorpi.ddns.net][ipv4] Sin cambios (nochg) -> 181.229.214.221
+noip-ddns  | [entrypoint] Iniciando loop de actualización cada 600s
+noip-ddns  | [2025-08-15 15:46:42] [rmentorpi.ddns.net][ipv4] Sin cambios (nochg) -> 181.229.214.221
+`
+
 
