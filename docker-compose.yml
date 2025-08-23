@@ -3,13 +3,9 @@ services:
     build: .
     image: noip-ddns:latest
     container_name: noip-ddns
-    env_file:
-      - .env
+    env_file: [.env]
     volumes:
       - noip-ddns-state:/state
     restart: unless-stopped
-    # Si tu salida a Internet es por una interfaz específica, podés setearlo con extra_hosts / network_mode si lo necesitaras
-
 volumes:
   noip-ddns-state:
-

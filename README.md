@@ -10,7 +10,10 @@ NOIP_USER=3xgvmyt
 NOIP_PASS=SorUv85KxFiu
 NOIP_HOSTS=rmentorpi.ddns.net
 UPDATE_IPV6=false
-INTERVAL_SECONDS=600
+NET_WAIT_MAX_SECONDS=600 # espera máx. al boot (10 min)
+NET_WAIT_INTERVAL=5  # cada cuánto reintenta
+NET_TEST_URL='https://api.ipify.org' # endpoint simple de prueba
+INTERVAL_SECONDS=120  # ciclo normal (2 min, deberia ser 10min)
 EOF
 `
 y luego construir el container
@@ -25,7 +28,7 @@ y luego construir el container
 
 2. Copiar noip-ddns.service a /etc/systemd/system
 
-`sudo cp noip-ddns.sevice /etc/systemd/system/`
+`sudo cp noip-ddns.service /etc/systemd/system/`
 
 3. Activar el servicio 
 
